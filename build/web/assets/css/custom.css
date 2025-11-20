@@ -1,0 +1,34 @@
+/*
+ * Zay eCommerce - Custom Javascript
+ * Este archivo controla la funcionalidad del menú desplegable 'MI CONTA'.
+ */
+
+// Espera a que todo el contenido de la página se cargue
+document.addEventListener("DOMContentLoaded", function() {
+
+    // Selecciona el botón y el menú por sus IDs del HTML
+    const micontaBtn = document.getElementById('miconta-dropdown-btn');
+    const micontaMenu = document.getElementById('miconta-dropdown-menu');
+
+    // Solo ejecuta el código si ambos elementos (botón y menú) existen
+    if (micontaBtn && micontaMenu) {
+        
+        // Evento para mostrar/ocultar al hacer clic en el botón
+        micontaBtn.addEventListener('click', function(event) {
+            // Evita que otros eventos de clic se disparen (como el clic en el documento)
+            event.stopPropagation(); 
+            // Añade o quita la clase 'show', que es la que lo hace visible en el CSS
+            micontaMenu.classList.toggle('show');
+        });
+
+        // Evento para cerrar el menú si se hace clic FUERA de él
+        document.addEventListener('click', function(event) {
+            // Si el menú está visible ('show') Y el clic NO fue en el botón...
+            if (micontaMenu.classList.contains('show') && !micontaBtn.contains(event.target)) {
+                // ...entonces oculta el menú quitando la clase 'show'
+                micontaMenu.classList.remove('show');
+            }
+        });
+    }
+
+});
